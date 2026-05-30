@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "student": {
+      "title": "Student",
+      "description": "Student details along with semester academic marks and attendance",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "description": "Unique student identifier or roll number"
+        },
+        "hallTicketNumber": {
+          "type": "string",
+          "description": "Unique student hall ticket number"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the student"
+        },
+        "profileImage": {
+          "type": "string",
+          "description": "URL to the student profile picture"
+        },
+        "gender": {
+          "type": "string",
+          "description": "Gender of the student"
+        },
+        "branch": {
+          "type": "string",
+          "description": "Academic branch or department"
+        },
+        "semester": {
+          "type": "integer",
+          "description": "Semester number (1 to 8)"
+        },
+        "section": {
+          "type": "string",
+          "description": "Section code (e.g., A, B, C)"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Contact phone number"
+        },
+        "email": {
+          "type": "string",
+          "description": "Student email address"
+        },
+        "os": {
+          "type": "integer",
+          "description": "Operating Systems marks"
+        },
+        "dbms": {
+          "type": "integer",
+          "description": "Database Management Systems marks"
+        },
+        "dm": {
+          "type": "integer",
+          "description": "Discrete Mathematics marks"
+        },
+        "befa": {
+          "type": "integer",
+          "description": "Business Economics & Financial Analysis marks"
+        },
+        "coi": {
+          "type": "integer",
+          "description": "Constitution of India marks"
+        },
+        "se": {
+          "type": "integer",
+          "description": "Software Engineering marks"
+        },
+        "nodejs": {
+          "type": "integer",
+          "description": "NodeJS Development marks"
+        },
+        "totalMarks": {
+          "type": "integer",
+          "description": "Total marks scored across all subjects"
+        },
+        "average": {
+          "type": "number",
+          "description": "Average marks scored"
+        },
+        "sgpa": {
+          "type": "number",
+          "description": "Semester Grade Point Average"
+        },
+        "cgpa": {
+          "type": "number",
+          "description": "Cumulative Grade Point Average"
+        },
+        "passStatus": {
+          "type": "string",
+          "description": "Pass or Fail status"
+        },
+        "attendance": {
+          "type": "number",
+          "description": "Attendance percentage for the semester"
+        },
+        "academicYear": {
+          "type": "string",
+          "description": "Academic year (e.g., 2025-2026)"
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Teacher or HOD remarks"
+        }
+      },
+      "required": [
+        "studentId",
+        "hallTicketNumber",
+        "name",
+        "semester",
+        "section",
+        "branch"
+      ]
+    },
+    "teacher": {
+      "title": "Teacher",
+      "description": "Subject teacher authorization details",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authentication status user identifier"
+        },
+        "username": {
+          "type": "string",
+          "description": "Lower-case login username (e.g., os, dbms)"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Assigned subject corresponding to student fields"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "subject"
+      ]
+    },
+    "admin": {
+      "title": "Admin",
+      "description": "Admin HOD user mapping",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authentication user identifier"
+        },
+        "username": {
+          "type": "string",
+          "description": "HOD login credential mapping"
+        }
+      },
+      "required": [
+        "uid",
+        "username"
+      ]
+    },
+    "subject": {
+      "title": "Subject",
+      "description": "Static subject metadata",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Subject short identifier (e.g. os, dbms)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full formal name of the subject"
+        }
+      },
+      "required": [
+        "code",
+        "name"
+      ]
+    },
+    "semester": {
+      "title": "Semester",
+      "description": "Registered active semesters in the system",
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "description": "Semester number"
+        }
+      },
+      "required": [
+        "number"
+      ]
+    }
+  },
+  "firestore": {
+    "students": {
+      "schema": "student",
+      "description": "Collection storing student semester records and marks"
+    },
+    "teachers": {
+      "schema": "teacher",
+      "description": "Collection storing maps of authenticated teacher accounts"
+    },
+    "admins": {
+      "schema": "admin",
+      "description": "Collection storing maps of authenticated admin accounts"
+    },
+    "subjects": {
+      "schema": "subject",
+      "description": "Collection of academic subjects"
+    },
+    "semesters": {
+      "schema": "semester",
+      "description": "Collection of academic semesters"
+    }
+  }
+}

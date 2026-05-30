@@ -1,0 +1,6 @@
+{
+  "name": "Result Analysis System",
+  "description": "Full-stack semester-wise student examination result management, analysis, and Excel sync dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
